@@ -1,0 +1,37 @@
+/* Shared by every page: paper, type, header, buttons, page flip */
+@view-transition{navigation:auto}
+:root{--ink:#1c2733;--pen:#c5281f;--paper:#f3ead8;--fat:"Bagel Fat One","Cooper Black",Impact,sans-serif;--hand:"Patrick Hand","Segoe Print","Bradley Hand",cursive;--mark:"Permanent Marker","Marker Felt",Impact,cursive;--f:var(--fat);--c:#f5dfae;--k:#a3271c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{color-scheme:light;overflow-x:clip}
+body{margin:0;min-height:100vh;color:var(--ink);font:20px/1.45 var(--hand);background:var(--c) url(../images/paper.jpg) 50% 0/1100px;background-blend-mode:multiply;overflow-x:clip;position:relative}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px dashed var(--pen);outline-offset:5px}
+.blob{display:inline-block;min-height:50px;padding:9px 26px 11px;background:var(--pen);color:#fff;font:400 23px/1.25 var(--fat);text-decoration:none;border-radius:38px 26px 44px 22px/26px 44px 24px 40px;transform:rotate(-1.5deg)}
+.blob:hover{transform:rotate(1deg) scale(1.03)}.blob:disabled{background:#6d655a;cursor:not-allowed;transform:none}
+.plain{display:inline-flex;align-items:center;min-height:46px;font-size:21px;text-decoration:underline wavy 2px;text-underline-offset:6px}
+
+.top{position:absolute;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:6px;padding:10px max(14px,2.4vw)}
+.top .logo img{width:54px;height:54px;display:block;transform:rotate(-3deg);box-shadow:0 3px 8px #0005}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{display:flex;align-items:center;min-height:44px;background:var(--paper);color:var(--ink);padding:3px 15px 5px;font-size:19px;text-decoration:none;white-space:nowrap;border-radius:22px 15px 25px 13px/15px 24px 14px 22px;box-shadow:0 3px 8px #0004}
+.top nav a:hover,.top nav a[aria-current]{background:#fff}.top nav .sv{transform:rotate(1.5deg);color:var(--pen)}
+@media(max-width:480px){.top nav a{padding:3px 10px 5px;font-size:18px}.top .logo img{width:46px;height:46px}.top nav{gap:4px}}
+@media(min-width:900px){.top{position:fixed;pointer-events:none}.top a{pointer-events:auto}}
+
+.in{position:relative;z-index:2;max-width:1240px;margin:auto;padding:104px max(20px,5vw) 0}
+h1{font:400 clamp(46px,9.6vw,126px)/.96 var(--f);color:var(--k);text-wrap:balance;max-width:12ch}
+.say{font-size:clamp(22px,2.4vw,28px);line-height:1.35;max-width:32ch}.first{margin:18px 0 0 4px}
+.foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;padding:50px max(20px,5vw) 40px;font-size:18px;line-height:1.35}
+.foot img{width:88px;flex:none}.foot p{flex:1 1 280px;max-width:52ch}.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+@media(max-width:760px){.in{padding-top:88px}}
+
+/* The page flip. It's paint only: the next page is already loading and never waits for it. */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){z-index:2;transform-origin:left center;animation:turn .42s cubic-bezier(.5,.05,.7,1) both}
+::view-transition-new(root){animation:none}
+html:active-view-transition-type(back)::view-transition-old(root){z-index:1;animation:none}
+html:active-view-transition-type(back)::view-transition-new(root){z-index:2;transform-origin:left center;animation:turn .42s cubic-bezier(.3,0,.5,.95) reverse both}
+@keyframes turn{to{transform:perspective(2200px) rotateY(-96deg)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}

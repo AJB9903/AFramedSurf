@@ -1,0 +1,9 @@
+# Netlify runs the checker first. If an item is broken, the update stops and the old site stays up.
+[build]
+  command = "node tools/check-items.js"
+  publish = "."
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

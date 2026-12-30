@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Item checker | A-Framed</title>
+<link rel="icon" type="image/svg+xml" href="images/mark.svg">
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1c2733;background:#fbf6e9}h1{margin:0 0 4px}li{margin:6px 0}.bad{color:#a81d15}.ok{color:#1d6b45}</style>
+</head>
+<body>
+<h1>Item checker</h1>
+<p>Open this after changing data/items.js. Fix anything red before you upload.</p>
+<div id="out" role="status">Checking.</div>
+<script src="data/frames.js"></script>
+<script src="data/items.js"></script>
+<script src="tools/rules.js"></script>
+<script>
+(async function () {
+  var items = window.AFRAMED_ITEMS, r = AFRAMED_RULES.check(items, window.AFRAMED_FRAMES), out = document.getElementById("out");
+  await Promise.all(r.photos.map(function (p) { return new Promise(function (ok) { var i = new Image(); i.onload = ok; i.onerror = function () { r.errors.push(p.id + ": photo is missing: " + p.src); ok(); }; i.src = p.src; }); }));
+  out.textContent = "";
+  function add(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; out.append(e); return e; }
+  function list(a, cls) { var u = add("ul", "", cls); a.forEach(function (t) { var l = document.createElement("li"); l.textContent = t; u.append(l); }); }
+  if (Array.isArray(items)) add("p", ["available", "sold", "draft", "placeholder"].map(function (s) { return items.filter(function (i) { return i && i.status === s; }).length + " " + s; }).join(", "));
+  if (r.errors.length) { add("h2", r.errors.length + " to fix", "bad"); list(r.errors, "bad"); } else add("h2", "All good", "ok");
+  if (r.warnings.length) { add("h2", "Heads up"); list(r.warnings); }
+})();
+</script>
+</body>
+</html>

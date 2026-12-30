@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request a surf magazine page | A-Framed</title>
+<meta name="description" content="Hunting for a specific shot? Tell us your birth year, your home break or your favorite surfer.">
+<link rel="icon" type="image/svg+xml" href="images/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Patrick+Hand&family=Permanent+Marker&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shop.css">
+<script src="js/flip.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/forms.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body style="--c:#f3cf7c;--k:#7a2417">
+<header class="top">
+  <a class="logo" href="index.html" aria-label="A-Framed, home"><img src="images/mark.svg" alt="" width="54" height="54"></a>
+  <nav aria-label="Main"><a href="journey.html">Shop</a><a href="all.html">All pages</a><a href="saved.html" class="sv">Saved</a><a href="request.html" aria-current="page">Request</a></nav>
+</header>
+<main>
+<div class="in">
+  <h1>Hunting for a specific shot?</h1>
+  <div class="wall">
+    <p class="say">Tell us your birth year, your home break, or the surfer on your bedroom wall. We’ll scour the archives.</p>
+    <form class="sheet" name="page-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-done="Got it. We’ll write back if we find it.">
+      <p class="trap" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label for="rname">Name<input id="rname" name="name" autocomplete="name" required></label>
+      <label for="remail">Email<input id="remail" name="email" type="email" autocomplete="email" required></label>
+      <label for="rhunt">What are you looking for?<textarea id="rhunt" name="request" required></textarea></label>
+      <div><button class="blob">Send my request</button></div>
+      <p class="note" role="status"></p>
+    </form>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <img src="images/logo.svg" alt="A-Framed" width="88" height="110" loading="lazy">
+  <p>Real pages from real magazines, never copies. We’re not connected to the magazines, brands or surfers in them.</p>
+  <div><a href="journey.html">Shop</a><a href="all.html">All pages</a><a href="about.html">Our philosophy</a><a href="request.html">Request a page</a></div>
+</footer>
+</body>
+</html>

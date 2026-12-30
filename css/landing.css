@@ -1,0 +1,13 @@
+/* Only the cover uses this */
+body{height:100vh;height:100svh;min-height:600px;overflow:hidden;--c:#f1a33c}
+main{position:absolute;inset:0;overflow:hidden}
+.sun{position:absolute;left:50%;top:9%;width:min(66vh,92vw);aspect-ratio:1;border-radius:50%;background:#f9e2a0;transform:translateX(-50%)}
+.name{position:absolute;left:0;right:0;top:max(74px,9vh);text-align:center;font:400 min(20.5vw,40vh)/.8 var(--fat);color:var(--pen);letter-spacing:-.02em;white-space:nowrap}
+.wave img{position:absolute;left:50%;top:16vh;width:max(100vw,136vh);height:auto;transform:translateX(-50%);max-width:none}
+@media(max-aspect-ratio:3/4){.wave img{width:max(100vw,80vh);top:15vh}}
+.hello{position:absolute;left:max(12px,3vw);bottom:max(18px,4vh);z-index:5;width:min(430px,74vw);transform:rotate(-2.5deg);filter:drop-shadow(0 8px 8px #0007)}
+.hello>div{background:#fbf3df url(../images/paper.jpg) 20% 60%/800px;background-blend-mode:multiply;padding:18px 26px 20px;clip-path:polygon(0 1%,9% 0,21% 1.6%,34% .4%,48% 1.8%,62% .2%,77% 1.5%,90% 0,100% 1.2%,99% 14%,100% 29%,98.8% 45%,100% 61%,99% 78%,100% 99%,88% 98.4%,74% 100%,59% 98.6%,43% 100%,28% 98.8%,13% 100%,.6% 98.6%,1.6% 82%,0 66%,1.4% 49%,.2% 33%,1.5% 17%)}
+.hello h1{font:400 clamp(26px,2.7vw,37px)/1.05 "Shrikhand",var(--fat);color:var(--pen);max-width:none}
+.hello p{font-size:21px;line-height:1.3;margin:8px 0 14px}
+.peel{position:absolute;right:0;bottom:0;z-index:8;width:clamp(96px,13vw,170px);aspect-ratio:1;background:linear-gradient(315deg,#2a1d16 49.4%,#a89a7c 50%,#fbf3df 62%,#ddd0b2 100%);filter:drop-shadow(-5px -4px 7px #0006);transition:width .2s}
+.peel:hover{width:clamp(120px,17vw,220px)}
