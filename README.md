@@ -21,7 +21,7 @@ After this, every change you commit on GitHub goes live by itself. If an item is
 1. Put photos in `images/items/`, named `AF-001-framed.jpg`, `AF-001-front.jpg`, `AF-001-back.jpg`. Capital letters matter.
 2. Add an entry in `data/items.js`. The top of that file shows a full example.
 3. Open `check.html`. Fix anything red.
-4. Upload both to GitHub.
+4. Upload both to GitHub. Drag new files on top of the old ones. Never delete a folder first, because `data` and `images` hold other files the site needs.
 
 Categories, filters, All pages, item pages and previous/next update by themselves.
 

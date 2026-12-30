@@ -1,6 +1,9 @@
 /* Run with:  node tools/check-items.js   (GitHub and Netlify run it for you) */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, ".."), ctx = { window: {} };
+/* Stop if a file the site needs got deleted by accident */
+const gone = ["index.html", "item.html", "data/frames.js", "data/items.js", "images/logo.svg", "images/mark.svg", "images/paper.jpg", "images/wave-wide.webp", "images/wave-tall.webp", "css/base.css", "css/shop.css", "css/item.css", "css/landing.css", "js/cards.js", "js/drawings.js", "js/site.js", "js/flip.js"].filter(f => !fs.existsSync(path.join(root, f)));
+if (gone.length) { console.error("STOP: these files are missing. Upload them again:\n  " + gone.join("\n  ")); process.exit(1); }
 for (const f of ["data/frames.js", "data/items.js"]) {
   try { vm.runInNewContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f }); }
   catch (e) { console.error("STOP: " + f + " has a typo.\n" + String(e.stack).split("\n").slice(0, 4).join("\n")); process.exit(1); }
