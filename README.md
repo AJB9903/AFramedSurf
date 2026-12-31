@@ -18,7 +18,7 @@ After this, every change you commit on GitHub goes live by itself. If an item is
 
 ## Add items
 
-1. Put photos in `images/items/`, named `AF-001-framed.jpg`, `AF-001-front.jpg`, `AF-001-back.jpg`. Capital letters matter.
+1. Put photos in `images/items/`, named `AF-001-framed.webp` (the frame with no background), `AF-001-front.jpg`, `AF-001-back.jpg`. Capital letters matter.
 2. Add an entry in `data/items.js`. The top of that file shows a full example.
 3. Open `check.html`. Fix anything red.
 4. Upload both to GitHub. Drag new files on top of the old ones. Never delete a folder first, because `data` and `images` hold other files the site needs.
@@ -27,17 +27,24 @@ Categories, filters, All pages, item pages and previous/next update by themselve
 
 Anything in `data/items.js` can be read by a curious visitor, drafts included. Don't put costs or private notes in it.
 
-## Mark something sold
+## When something sells
 
-In `data/items.js`, find the id and change `"available"` to `"sold"`. The buy button disappears and a Sold stamp shows up.
+**On the site:** nothing to do. Stripe locks that page after one payment, and the Sold stamp shows up within a minute or two.
 
-Use the same number (`AF-001`) on the sleeve, on Depop and here. When one sells anywhere, take it down everywhere the same day.
+**On Depop or in person:** in `data/items.js`, find the id and change `"available"` to `"sold"`. Do it the same day. Until you do, someone can still buy it here.
+
+**Refunded and back up for sale:** add `"round": 2` to that item. Use 3 the next time, and so on.
 
 ## Turn on buying
 
-For each item, make a Stripe Payment Link. Collect the shipping address, limit the number of payments to 1, and set the closed message to "Sorry, this one just sold. There was only one." Paste the link into that item's `buyLink`. Items without one say "Checkout opening soon".
+1. In Stripe, switch to test mode. Make a **restricted key** called `A-Framed` with **Write** on Products, Prices, Payment Links and Shipping Rates. Leave everything else on None.
+2. In Netlify, open Environment variables and add `STRIPE_KEY` with that key as the value. Mark it as secret. Never put a key in GitHub, a chat or an email.
+3. Deploy. The site shows a yellow "Test mode" tag. Buy something with Stripe's test card, 4242 4242 4242 4242.
+4. When it works, make the same key in live mode, replace the value in Netlify, and deploy again.
 
-The site can't see Stripe. When something sells, you still have to mark it sold here.
+If Stripe refuses something, the reason is in Netlify under Logs, Functions.
+
+Shipping prices and countries are in `data/shop.js`. Item prices are in `data/items.js`. Change either one and checkout picks it up on the next deploy.
 
 ## Turn on the forms
 
@@ -61,6 +68,8 @@ Until then both forms say they aren't connected and can't be sent.
 | Requests | `request.html` |
 | Stock | `data/items.js` |
 | Frame sizes and materials | `data/frames.js` |
+| Shipping price and countries | `data/shop.js` |
+| Checkout and sold tracking | `netlify/`, `js/shop.js` |
 | Forms on or off | `js/config.js`, `js/forms.js` |
 | Page flip | `css/base.css`, `js/flip.js` |
 | Card design | `js/cards.js`, `css/shop.css` |
@@ -70,5 +79,4 @@ Until then both forms say they aren't connected and can't be sent.
 ## Before launch
 
 - Replace the photos in the cover wave (`images/wave-wide.webp`, `images/wave-tall.webp`). They're cut from other people's photos. Use shots you own or have licensed.
-- Delete the `PH-` drawings from `data/items.js` once real pages are in.
-- Add shipping cost, returns and a contact email somewhere buyers will see them.
+- Add your returns policy and a contact email somewhere buyers will see them.

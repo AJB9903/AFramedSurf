@@ -1,7 +1,7 @@
 /* All pages: search and filters. The choices live in the address, so a filtered list can be shared. */
 (function () {
   var AF = window.AF, $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), tilt = [-1.8, 1.4, -1, 2];
-  $("cat").insertAdjacentHTML("beforeend", AF.CATS.map(function (c) { return '<option value="' + c.id + '">' + c.name + "</option>"; }).join(""));
+  $("cat").insertAdjacentHTML("beforeend", AF.stacks.map(function (c) { return '<option value="' + c.id + '">' + c.name + "</option>"; }).join(""));
   $("dec").insertAdjacentHTML("beforeend", ["1970s", "1980s", "1990s", "2000s", "2010s"].filter(function (d) { return AF.items.some(function (i) { return i.decade === d; }); }).map(function (d) { return "<option>" + d + "</option>"; }).join(""));
   $("q").value = q.get("q") || ""; $("cat").value = q.get("cat") || ""; $("dec").value = q.get("decade") || ""; $("sold").checked = q.get("sold") !== "hide";
   if ($("cat").selectedIndex < 0) $("cat").value = ""; if ($("dec").selectedIndex < 0) $("dec").value = "";
@@ -19,5 +19,6 @@
   }
   ["q", "cat", "dec", "sold"].forEach(function (i) { $(i).addEventListener("input", draw); });
   $("picks").addEventListener("submit", function (e) { e.preventDefault(); });
+  document.addEventListener("aframed:shop", draw);
   draw();
 })();

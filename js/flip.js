@@ -11,8 +11,8 @@
       vt.finished.then(function () { var el = document.elementFromPoint(x, y); el = el && el.closest("a,button,input,select,textarea,summary"); if (el) { el.focus({ preventScroll: true }); el.click(); } });
     }
     addEventListener("click", tap, true);
-    vt.finished.finally(function () { removeEventListener("click", tap, true); });
-    vt.ready.catch(function () {});
+    vt.finished.catch(function () {}).then(function () { removeEventListener("click", tap, true); });
+    vt.ready.catch(function () {}); vt.updateCallbackDone.catch(function () {});
   }
   addEventListener("pagereveal", function (e) {
     if (e.viewTransition) letTapsThrough(e.viewTransition);

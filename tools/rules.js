@@ -5,7 +5,7 @@
 
   /* Returns { errors, warnings, photos }. Errors stop the site from updating. Warnings don't. */
   function check(items, frames) {
-    var errors = [], warnings = [], photos = [], ids = {}, links = {};
+    var errors = [], warnings = [], photos = [], ids = {};
     if (!Array.isArray(items)) return { errors: ["data/items.js did not load. Look for a missing comma or quote."], warnings: [], photos: [] };
     items.forEach(function (it, i) {
       if (!it || typeof it !== "object") { errors.push("Entry " + (i + 1) + " is empty. Look for a double comma."); return; }
@@ -53,13 +53,8 @@
         if (it.decade && Math.floor(it.year / 10) * 10 !== parseInt(it.decade, 10)) bad("year and decade don't match.");
         if (it.yearSource === "estimate") bad("don't give an exact year on a guess. Leave year out and keep the decade.");
       }
-      if (it.status === "available") {
-        if (!it.buyLink) hmm("has no buy link, so visitors can see it but not buy it.");
-        else if (!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(it.buyLink)) bad("buyLink should start with https://buy.stripe.com/");
-        else if (/\/test_/.test(it.buyLink)) bad("this is a Stripe test link. Swap in the live one.");
-        if (it.buyLink && links[it.buyLink]) bad("shares a buy link with " + links[it.buyLink] + ". Each item needs its own.");
-        if (it.buyLink) links[it.buyLink] = it.id;
-      }
+      if (it.buyLink) hmm("buyLink isn't used any more. Checkout is automatic.");
+      if (it.round !== undefined && !(it.round >= 1 && it.round % 1 === 0)) bad("round must be a whole number, like 2.");
     });
     return { errors: errors, warnings: warnings, photos: photos };
   }

@@ -6,13 +6,19 @@
 .lk{display:block;position:relative;transform:rotate(var(--r));transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
 .pc:hover .lk{transform:rotate(calc(var(--r)*-.5)) scale(1.025)}
 .sh{display:block;position:relative;filter:drop-shadow(0 10px 9px #0006)}
+/* Real pages hang straight on the paper like it's a wall: tight shadow at the edge, soft one falling down and right */
+.hung .lk,.pc.hung:hover .lk{transform:none}.hung .lk{transform-origin:50% -6%}
+.hung .sh,.stage .sh:has(.wall){filter:drop-shadow(1px 2px 1px #0009) drop-shadow(9px 16px 11px #0007)}
+.hung:hover .lk{animation:sway .9s ease-out}
+.hung .lk{transition:scale .3s cubic-bezier(.2,1.6,.4,1)}.hung:hover .lk{scale:1.03}
+@keyframes sway{20%{rotate:1.5deg}45%{rotate:-1deg}70%{rotate:.5deg}}
 .tear{display:block;background:#fbf6e9;overflow:hidden;position:relative}
 .tear>svg,.real img{display:block;width:100%;height:auto}
 .tear::after{content:"";position:absolute;inset:0;background:url(../images/paper.jpg) var(--p,0 0)/900px;mix-blend-mode:multiply;opacity:.62;pointer-events:none}
 .two{display:flex;gap:3.5%}.two .tear{flex:1}.two .tear>svg{width:200%;max-width:none}.two .tear+.tear>svg{margin-left:-100%}
 .stamp{position:absolute;left:50%;top:44%;z-index:3;padding:6px 22px 9px;background:var(--pen);color:#fff;font:400 clamp(24px,3vw,40px)/1 var(--mark);transform:translate(-50%,-50%) rotate(-11deg)}
 .pc.sold .real,.pc.sold .tear{opacity:.72}
-.tag{display:flex;gap:4px 12px;align-items:baseline;margin:12px 4px 0;font-size:22px;line-height:1.15}
+.tag{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:12px 4px 0;font-size:22px;line-height:1.15}
 .tag a{text-decoration:none}.tag a:hover{text-decoration:underline}.tag b{font:400 25px/1 var(--mark);color:var(--k)}
 .quick{margin:5px 4px 0;font-size:18px;line-height:1.3}
 .save{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:2px 4px 0;font-size:20px;color:#9c1c15}
@@ -28,12 +34,12 @@
 .onto{position:relative;z-index:3;height:clamp(290px,38vw,420px);margin-top:50px;overflow:clip}
 .onto p{position:absolute;right:clamp(140px,33vw,480px);bottom:58px;text-align:right;max-width:15ch;font:400 clamp(26px,3.4vw,42px)/1.12 var(--mark);color:var(--k)}
 .under{position:absolute;right:-30px;bottom:-40px;width:clamp(150px,27vw,350px);transform:rotate(-13deg);transition:transform .25s;transform-origin:100% 100%}
-.under:has(.two){width:clamp(180px,30vw,400px);bottom:24px}
+.under.wide{width:clamp(180px,30vw,400px);bottom:24px}
 .onto:hover .under{transform:rotate(-17deg) translate(-16px,-14px)}
 .onto .hit{position:absolute;inset:0;z-index:5}.onto .back{position:absolute;left:max(20px,5vw);bottom:20px;z-index:6}
 .goods{font:400 clamp(34px,5vw,60px)/1 "Shrikhand",var(--fat);color:var(--k);margin:50px 0 8px}
 #stacks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 34px;padding:34px 0 30px;align-items:end}
-.cat{display:block;text-decoration:none;transform:rotate(var(--r));transition:transform .4s cubic-bezier(.2,1.6,.4,1)}.cat:hover{transform:scale(1.03)}.cat.big{grid-column:span 2}
+.cat{display:block;text-decoration:none;transform:rotate(var(--r));transition:transform .4s cubic-bezier(.2,1.6,.4,1)}.cat:hover{transform:scale(1.03)}.cat:has(.real){transform:none}.cat:has(.real) .sh{filter:drop-shadow(1px 2px 1px #0009) drop-shadow(9px 16px 11px #0007)}.cat.big{grid-column:span 2}
 .nm{display:block;margin-top:12px;font:400 clamp(23px,2.5vw,33px)/1.1 var(--fat)}
 .acts{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:16px 0 0}
 .picks{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-top:24px}

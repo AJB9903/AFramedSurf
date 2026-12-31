@@ -12,7 +12,10 @@
   AF.items = ITEMS.filter(function (i) { return i.status in RANK; }).sort(function (a, b) { return RANK[a.status] - RANK[b.status]; });
   AF.find = function (id) { return AF.items.filter(function (i) { return i.id === id; })[0]; };
   AF.inCat = function (c) { return AF.items.filter(function (i) { return i.categories.indexOf(c) >= 0; }).sort(function (a, b) { return RANK[a.status] - RANK[b.status] || (b.categories[0] === c) - (a.categories[0] === c); }); };
+  AF.stacks = AF.CATS.filter(function (c) { return AF.inCat(c.id).length; });
   AF.frame = function (i) { return FRAMES[i.frame] || {}; };
+  AF.money = function (n) { return "$" + (n % 1 ? n.toFixed(2) : n); };
+  AF.wide = function (i) { return i.type === "diptych" || i.orientation === "landscape"; };
   AF.size = function (i) {
     var f = AF.frame(i), s = i.orientation === "landscape" ? f.long + '" x ' + f.short + '"' : f.short + '" x ' + f.long + '"';
     return i.type === "diptych" ? "Two frames, each " + s : s;
@@ -21,8 +24,8 @@
   AF.ring = '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 3C22 -2 1 20 2 52C3 86 26 99 54 98C86 97 99 76 98 46C97 14 74 -1 40 4C30 6 22 10 16 16"/></svg>';
 
   /* Real photos are shown clean. Only drawings get torn edges, so nobody thinks a real page is ripped. */
-  AF.sheet = function (i) {
-    if (i.photos && i.photos.length) return '<span class="real"><img src="' + esc(i.photos[0].src) + '" alt="" loading="lazy" decoding="async"></span>';
+  AF.sheet = function (i, now) {
+    if (i.photos && i.photos.length) return '<span class="real"><img src="' + esc(i.photos[0].src) + '" alt="" loading="' + (now ? "eager" : "lazy") + '" decoding="async" style="aspect-ratio:auto ' + (i.type === "diptych" ? 1.6 : i.orientation === "landscape" ? 1.264 : .791) + '"></span>';
     var n = ITEMS.indexOf(i) + 1, a = AF.art.apply(null, i.drawing);
     function t(k) { return '<span class="tear" style="clip-path:' + AF.tear(n * 3 + k) + ";--p:" + n * 137 % 900 + "px " + n * 211 % 900 + 'px">' + a + "</span>"; }
     return i.type === "diptych" ? '<span class="two">' + t(0) + t(1) + "</span>" : t(0);
@@ -33,9 +36,9 @@
   };
   AF.card = function (i, style, from) {
     var url = "item.html?id=" + encodeURIComponent(i.id) + (from ? "&from=" + from : ""), ph = i.status === "placeholder";
-    return '<article class="pc ' + (i.type === "diptych" ? "pair " : "") + i.status + '" data-id="' + esc(i.id) + '" style="' + (style || "") + '">' +
+    return '<article class="pc ' + (i.type === "diptych" ? "pair " : i.orientation === "landscape" ? "land " : "") + i.status + (i.photos && i.photos.length ? " hung" : "") + '" data-id="' + esc(i.id) + '" style="' + (style || "") + '">' +
       '<a class="lk" href="' + url + '" aria-label="' + esc(i.title) + (i.status === "sold" ? ", sold" : "") + '"><span class="sh">' + AF.sheet(i) + (AF.saved().indexOf(i.id) >= 0 ? AF.ring : "") + (i.status === "sold" ? '<span class="stamp">Sold</span>' : "") + "</span></a>" +
-      '<div class="tag"><a href="' + url + '">' + esc(i.title) + "</a><b>" + (i.status === "sold" ? "" : "$" + i.price) + "</b></div>" +
+      '<div class="tag"><a href="' + url + '">' + esc(i.title) + "</a><b>" + (i.status === "sold" ? "" : AF.money(i.price)) + "</b></div>" +
       '<p class="quick">' + (ph ? "Drawing holding the spot, not for sale<br>" : esc(AF.year(i)) + "<br>") + esc(AF.size(i)) + "<br>" + esc(AF.frame(i).facingShort) + (ph ? "" : "<br>" + esc(i.condition)) + "</p>" + AF.saveButton(i) + "</article>";
   };
   /* One listener handles every Circle for later button */
