@@ -20,13 +20,15 @@
       if (it.status === "draft") return;
       if (!it.title) bad("needs a title.");
       if (["single", "diptych"].indexOf(it.type) < 0) bad('type must be "single" or "diptych".');
-      if (!Array.isArray(it.categories) || !it.categories.length) bad("needs at least one category.");
+      if (it.shipping !== undefined && !(typeof it.shipping === "number" && it.shipping >= 0)) bad("shipping must be a number, like 7.");
+      if (it.test) { if (it.status === "available") hmm("this is the test item. Set it to draft when you are done testing."); }
+      else if (!Array.isArray(it.categories) || !it.categories.length) bad("needs at least one category.");
       else {
         it.categories.forEach(function (c) { if (CATS.indexOf(c) < 0) bad('category "' + c + '" does not exist.'); });
         if ((it.type === "diptych") !== (it.categories.indexOf("diptychs") >= 0)) bad('a diptych needs type "diptych" and category "diptychs" together.');
       }
       if (typeof it.price !== "number" || !(it.price > 0)) bad("price must be a number with no dollar sign or quotes.");
-      if (!/^(19[7-9]0|20[01]0)s$/.test(it.decade || "")) bad('decade should look like "1990s".');
+      if (!it.test && !/^(19[7-9]0|20[01]0)s$/.test(it.decade || "")) bad('decade should look like "1990s".');
       if (!frames || !frames[it.frame]) bad('frame "' + it.frame + '" is not in data/frames.js.');
 
       if (it.status === "placeholder") {
@@ -44,10 +46,10 @@
         if (!p.alt) hmm("describe this photo in alt: " + p.src);
         photos.push({ id: it.id, src: p.src });
       });
-      if (!it.condition) bad("needs a condition.");
+      if (!it.test && !it.condition) bad("needs a condition.");
       if (!it.description) hmm("has no description.");
       if (["portrait", "landscape"].indexOf(it.orientation) < 0) bad('orientation must be "portrait" or "landscape".');
-      if (["printed", "confirmed", "estimate"].indexOf(it.yearSource) < 0) bad('yearSource must be "printed", "confirmed" or "estimate".');
+      if (!it.test && ["printed", "confirmed", "estimate"].indexOf(it.yearSource) < 0) bad('yearSource must be "printed", "confirmed" or "estimate".');
       if (it.year) {
         if (it.year < 1970 || it.year > 2010) bad("year " + it.year + " is outside 1970 to 2010.");
         if (it.decade && Math.floor(it.year / 10) * 10 !== parseInt(it.decade, 10)) bad("year and decade don't match.");

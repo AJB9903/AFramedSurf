@@ -61,7 +61,7 @@ export async function closeStale(all) {
 
 /* Finds this item's checkout, or makes it. One payment, then it locks. */
 export async function checkout(i, all) {
-  const cents = Math.round(i.price * 100), ship = Math.round(shop.shipping[i.type] * 100), sig = cents + "-" + ship + "-v2";   // bump v2 when checkout itself changes, so old links get replaced
+  const cents = Math.round(i.price * 100), ship = Math.round((i.shipping ?? shop.shipping[i.type]) * 100), sig = cents + "-" + ship + "-v2";   // bump v2 when checkout itself changes, so old links get replaced
   if (!(cents > 0) || !(ship >= 0)) throw new Error("Bad price or shipping for " + i.id);
   const open = all.filter(l => mine(l, i) && l.active);
   const good = open.find(l => l.metadata.sig === sig);
@@ -71,7 +71,7 @@ export async function checkout(i, all) {
   const jpg = (i.photos || []).find(p => /\.jpe?g$/.test(p.src));
   const product = {
     name: i.title + " (" + i.id + ")",
-    description: (i.type === "diptych" ? "Original magazine pages in two black frames." : "Original magazine page in a black frame.") + " One of one.",
+    description: i.test ? "Checkout test. Not a magazine page, and nothing ships." : (i.type === "diptych" ? "Original magazine pages in two black frames." : "Original magazine page in a black frame.") + " One of one.",
     "default_price_data[currency]": "usd",
     "default_price_data[unit_amount]": String(cents),
     "metadata[shop]": TAG, "metadata[item_id]": i.id, "metadata[round]": round(i)

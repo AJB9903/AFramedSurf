@@ -9,7 +9,7 @@
   ];
   /* Everything visitors may see. For sale first, then drawings, then sold. */
   var RANK = { available: 0, placeholder: 1, sold: 2 };
-  AF.items = ITEMS.filter(function (i) { return i.status in RANK; }).sort(function (a, b) { return RANK[a.status] - RANK[b.status]; });
+  AF.items = ITEMS.filter(function (i) { return i.status in RANK; }).sort(function (a, b) { return !!a.test - !!b.test || RANK[a.status] - RANK[b.status]; });
   AF.find = function (id) { return AF.items.filter(function (i) { return i.id === id; })[0]; };
   AF.inCat = function (c) { return AF.items.filter(function (i) { return i.categories.indexOf(c) >= 0; }).sort(function (a, b) { return RANK[a.status] - RANK[b.status] || (b.categories[0] === c) - (a.categories[0] === c); }); };
   AF.stacks = AF.CATS.filter(function (c) { return AF.inCat(c.id).length; });
@@ -38,7 +38,7 @@
   };
   /* Sold: no more circling a page nobody can buy. Point them at the request form instead. */
   AF.similar = function (i) { return "request.html?like=" + encodeURIComponent(i.id); };
-  AF.soldLine = function (i) { return '<p class="gone"><b>Sold · 1 of 1</b> <a href="' + AF.similar(i) + '" aria-label="Missed it? Request something similar to ' + esc(i.title) + '">Missed it? Request similar</a></p>'; };
+  AF.soldLine = function (i) { return i.test ? '<p class="gone"><b>Sold</b></p>' : '<p class="gone"><b>Sold · 1 of 1</b> <a href="' + AF.similar(i) + '" aria-label="Missed it? Request something similar to ' + esc(i.title) + '">Missed it? Request similar</a></p>'; };
   AF.card = function (i, style, from) {
     var url = AF.url(i, from), ph = i.status === "placeholder";
     return '<article class="pc ' + (i.type === "diptych" ? "pair " : i.orientation === "landscape" ? "land " : "") + i.status + (i.photos && i.photos.length ? " hung" : "") + '" data-id="' + esc(i.id) + '" style="' + (style || "") + '">' +

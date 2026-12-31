@@ -10,13 +10,14 @@
 
   /* Previous and next follow the stack you came from */
   var list = from === "saved" ? AF.saved().map(AF.find).filter(Boolean) : AF.inCat(from); if (list.indexOf(i) < 0) { list = AF.items; from = "all"; }
+  list = list.filter(function (x) { return !x.test || x === i; });
   var at = list.indexOf(i), n = list.length; $("near").innerHTML = AF.near(list[(at - 1 + n) % n], list[(at + 1) % n], from);
 
   function buy() {
     var S = AF.shop || { state: "off" }, asked = q.get("checkout"), sold = i.status === "sold" || asked === "sold", off = !sold && (S.state === "off" || (S.state === "checking" && asked === "off"));
     $("price").textContent = sold ? "Sold" : AF.money(i.price); $("ship").textContent = sold ? "" : AF.shipLine(i);
-    document.querySelector(".about").classList.toggle("out", sold); var s = document.querySelector(".about .save"); if (s && sold) s.remove(); if (sold) ring(); $("buy").innerHTML = sold ? AF.similarButton(i) : off ? '<button type="button" class="blob" disabled>Checkout opening soon</button>' : AF.buyForm(i);
-    $("why").textContent = sold ? "You missed this one. There was only one, but we can hunt for something like it." : off ? "Checkout isn’t open yet, so nothing can be charged." : asked === "error" ? "Checkout hiccuped and nothing was charged. Please try again." : "";
+    document.querySelector(".about").classList.toggle("out", sold); var s = document.querySelector(".about .save"); if (s && sold) s.remove(); if (sold) ring(); $("buy").innerHTML = sold ? (i.test ? "" : AF.similarButton(i)) : off ? '<button type="button" class="blob" disabled>Checkout opening soon</button>' : AF.buyForm(i);
+    $("why").textContent = sold && i.test ? "The test worked." : sold ? "You missed this one. There was only one, but we can hunt for something like it." : off ? "Checkout isn’t open yet, so nothing can be charged." : asked === "error" ? "Checkout hiccuped and nothing was charged. Please try again." : "";
   }
   function ring() { var b = $("shot"), r = b.querySelector(".ring"), on = i.status !== "sold" && q.get("checkout") !== "sold" && AF.saved().indexOf(i.id) >= 0; if (on && !r) b.insertAdjacentHTML("beforeend", AF.ring); if (!on && r) r.remove(); }
   var sv = document.querySelector(".about .save"); if (sv) sv.outerHTML = AF.saveButton(i);

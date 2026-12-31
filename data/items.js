@@ -59,6 +59,7 @@ window.AFRAMED_ITEMS = [
   },
   {
     "id": "AF-002",
+    "round": 2,
     "status": "available",
     "type": "single",
     "categories": ["ads"],
@@ -331,6 +332,7 @@ window.AFRAMED_ITEMS = [
   },
   {
     "id": "AF-011",
+    "round": 2,
     "status": "available",
     "type": "single",
     "categories": [
@@ -727,6 +729,26 @@ window.AFRAMED_ITEMS = [
     ],
     "alsoOn": [
       "depop"
+    ]
+  },
+  /* TEST ITEM. Change "status" to "draft" to hide it. To buy it again, add "round": 2 */
+  {
+    "id": "AF-999",
+    "status": "available",
+    "test": true,
+    "type": "single",
+    "categories": [],
+    "title": "Test",
+    "description": "This is only here to check that checkout works. It isn’t a magazine page, and nothing ships.",
+    "price": 1,
+    "shipping": 1,
+    "frame": "black-letter",
+    "orientation": "portrait",
+    "photos": [
+      {
+        "src": "images/items/AF-999-test.webp",
+        "alt": "A blank test page in a black frame"
+      }
     ]
   }
 ];
