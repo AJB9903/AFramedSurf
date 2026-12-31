@@ -14,11 +14,11 @@
 
   function buy() {
     var S = AF.shop || { state: "off" }, asked = q.get("checkout"), sold = i.status === "sold" || asked === "sold", off = !sold && (S.state === "off" || (S.state === "checking" && asked === "off"));
-    $("price").textContent = sold ? "Sold" : AF.money(i.price); $("one").textContent = sold ? "" : "1 of 1"; $("ship").textContent = sold ? "" : AF.shipLine(i);
-    $("buy").innerHTML = sold ? "" : off ? '<button type="button" class="blob" disabled>Checkout opening soon</button>' : AF.buyForm(i);
-    $("why").textContent = sold ? "There was only one of these, and it’s gone." : off ? "Checkout isn’t open yet, so nothing can be charged." : asked === "error" ? "Checkout hiccuped and nothing was charged. Please try again." : "";
+    $("price").textContent = sold ? "Sold" : AF.money(i.price); $("ship").textContent = sold ? "" : AF.shipLine(i);
+    document.querySelector(".about").classList.toggle("out", sold); var s = document.querySelector(".about .save"); if (s && sold) s.remove(); if (sold) ring(); $("buy").innerHTML = sold ? AF.similarButton(i) : off ? '<button type="button" class="blob" disabled>Checkout opening soon</button>' : AF.buyForm(i);
+    $("why").textContent = sold ? "You missed this one. There was only one, but we can hunt for something like it." : off ? "Checkout isn’t open yet, so nothing can be charged." : asked === "error" ? "Checkout hiccuped and nothing was charged. Please try again." : "";
   }
-  function ring() { var b = $("shot"), r = b.querySelector(".ring"), on = AF.saved().indexOf(i.id) >= 0; if (on && !r) b.insertAdjacentHTML("beforeend", AF.ring); if (!on && r) r.remove(); }
+  function ring() { var b = $("shot"), r = b.querySelector(".ring"), on = i.status !== "sold" && q.get("checkout") !== "sold" && AF.saved().indexOf(i.id) >= 0; if (on && !r) b.insertAdjacentHTML("beforeend", AF.ring); if (!on && r) r.remove(); }
   var sv = document.querySelector(".about .save"); if (sv) sv.outerHTML = AF.saveButton(i);
   buy(); ring();
   document.addEventListener("aframed:shop", buy); document.addEventListener("aframed:saved", ring);

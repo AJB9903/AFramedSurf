@@ -61,7 +61,7 @@ export async function closeStale(all) {
 
 /* Finds this item's checkout, or makes it. One payment, then it locks. */
 export async function checkout(i, all) {
-  const cents = Math.round(i.price * 100), ship = Math.round(shop.shipping[i.type] * 100), sig = cents + "-" + ship;
+  const cents = Math.round(i.price * 100), ship = Math.round(shop.shipping[i.type] * 100), sig = cents + "-" + ship + "-v2";   // bump v2 when checkout itself changes, so old links get replaced
   if (!(cents > 0) || !(ship >= 0)) throw new Error("Bad price or shipping for " + i.id);
   const open = all.filter(l => mine(l, i) && l.active);
   const good = open.find(l => l.metadata.sig === sig);
@@ -88,7 +88,7 @@ export async function checkout(i, all) {
     inactive_message: "Sorry, this one is gone. There was only one.",
     "payment_method_types[0]": "card",
     "shipping_options[0][shipping_rate]": rate.id,
-    "after_completion[type]": "redirect", "after_completion[redirect][url]": site() + "/thanks.html",
+    "after_completion[type]": "redirect", "after_completion[redirect][url]": site() + "/thanks.html?id=" + i.id,
     "metadata[shop]": TAG, "metadata[item_id]": i.id, "metadata[round]": round(i), "metadata[sig]": sig,
     "payment_intent_data[description]": "A-Framed " + i.id + ": " + i.title,
     "payment_intent_data[metadata][item_id]": i.id

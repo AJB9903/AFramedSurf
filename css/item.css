@@ -12,6 +12,7 @@ body{--c:#e6d6b4;--k:#a3271c}
 .one{font:400 21px/1 var(--hand);color:var(--k)}
 .ship{font-size:20px;margin:7px 0 16px}
 .do{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.do .blob:disabled{color:#fff}.do .blob{font-size:25px;padding:10px 32px 12px}
+.final{font-size:19px;margin-top:8px}.about.out .final{display:none}
 .why{font-size:19px;margin-top:8px}.why:empty{margin:0}
 .spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px;font-size:20px;line-height:1.3;margin:22px 0 18px}.spec dt{color:#5a4a38}
 details{margin-top:22px}

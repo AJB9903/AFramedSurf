@@ -11,16 +11,45 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Patrick+Hand&family=Permanent+Marker&family=Shrikhand&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/thanks.css">
 <script src="js/flip.js"></script>
+<script defer src="data/items.js"></script>
+<script defer src="js/config.js"></script>
 <script defer src="js/site.js"></script>
+<script defer src="js/cards.js"></script>
+<script defer src="js/shop.js"></script>
+<script defer src="js/thanks.js"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body>
+<body style="--c:#f5dfae;--k:#a3271c">
 <header class="top">
   <a class="logo" href="index.html" aria-label="A-Framed, home"><img src="images/mark.svg" alt="" width="54" height="54"></a>
   <nav aria-label="Main"><a href="journey.html">Shop</a><a href="all.html">All pages</a><a href="saved.html" class="sv">Saved</a><a href="request.html">Request</a></nav>
 </header>
-<main class="in" style="min-height:60vh"><h1>It’s yours</h1><p class="say first" style="margin-bottom:24px">Thank you. We’ll pack your page up and email you the tracking number when it ships.</p><a class="blob" href="all.html">See more pages</a></main>
+<main class="in ty">
+  <div class="hey">
+    <h1>It’s yours</h1>
+    <p class="say">Thank you. We’ll pack your page up and email you the tracking number when it ships.</p>
+  </div>
+  <div class="hangs">
+    <div class="tilt"><div id="art"><div class="spare"><img src="images/logo.svg" alt="" width="150" height="188"><p>An original page, one of one</p></div></div>
+    <svg class="claimed" viewBox="0 0 260 96" role="img" aria-label="Claimed"><filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".32 .4" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 5.5"/><feComposite in="SourceGraphic" operator="in"/></filter><g filter="url(#worn)"><rect class="bg" x="2" y="2" width="256" height="92" rx="6"/><rect x="10" y="10" width="240" height="76" rx="3"/><text x="130" y="65" text-anchor="middle" textLength="214" lengthAdjust="spacingAndGlyphs">CLAIMED</text></g></svg></div>
+  </div>
+  <div class="rest">
+    <ol class="steps">
+      <li class="done"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4v4M32 8 20 17M32 8l12 9M16 17h33v34H15zM23 34l7 8 13-16"/></svg><b>Pulled from the wall</b><span>Done</span></li>
+      <li><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M8 20 32 10l25 10-1 24-24 9L8 44zM8 20l24 9 25-9M32 29v24M20 15l25 9v9"/></svg><b>Packed and protected</b><span>1 to 2 business days</span></li>
+      <li><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M4 13h34v29H25M15 42H4V13M38 22h12l10 11v9h-5M45 42h-7M43 27h6l5 6H43zM15 42a5 5 0 1 0 10 0 5 5 0 1 0-10 0M45 42a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/></svg><b>Shipped with tracking</b><span>We’ll email the number</span></li>
+    </ol>
+    <section class="slip" aria-labelledby="sliph">
+      <h2 id="sliph">Packing slip</h2>
+      <dl id="line" hidden><dt>Item</dt><dd id="num"></dd><dt>Page</dt><dd id="name"></dd></dl>
+      <p>Your official receipt comes by email from Stripe.</p>
+      <p id="fix" hidden>Wrong address? <a>Email us</a> within 24 hours of ordering and we’ll fix it.</p>
+    </section>
+    <div class="acts"><a class="blob" href="all.html">See more pages</a><a class="plain" id="still" href="saved.html" hidden></a></div>
+  </div>
+</main>
 <footer class="foot">
   <img src="images/logo.svg" alt="A-Framed" width="88" height="110" loading="lazy">
   <p>Real pages from real magazines, never copies. We’re not connected to the magazines, brands or surfers in them.</p>

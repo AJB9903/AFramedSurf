@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/shop.css">
 <script src="js/flip.js"></script>
+<script defer src="data/items.js"></script>
 <script defer src="js/config.js"></script>
 <script defer src="js/site.js"></script>
 <script defer src="js/forms.js"></script>
@@ -25,8 +26,8 @@
 <div class="in">
   <h1>Hunting for a specific shot?</h1>
   <div class="wall">
-    <p class="say">Tell us your birth year, your home break, or the surfer on your bedroom wall. We’ll scour the archives.</p>
-    <form class="sheet" name="page-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-done="Got it. We’ll write back if we find it.">
+    <div><p class="missed" id="missed" hidden><img alt=""><span></span></p><p class="say">Tell us your birth year, your home break, or the surfer on your bedroom wall. We’ll scour the archives.</p></div>
+    <form class="sheet" data-mail="Email my request" data-subject="Page request" name="page-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-done="Got it. We’ll write back if we find it.">
       <p class="trap" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label for="rname">Name<input id="rname" name="name" autocomplete="name" required></label>
       <label for="remail">Email<input id="remail" name="email" type="email" autocomplete="email" required></label>

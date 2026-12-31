@@ -6,5 +6,5 @@
     document.getElementById("items").innerHTML = l.map(function (i, n) { return AF.card(i, "--r:" + tilt[n % 4] + "deg", "saved"); }).join("");
     document.getElementById("none").hidden = l.length > 0;
   }
-  draw(); document.addEventListener("aframed:saved", draw);
+  draw(); document.addEventListener("aframed:saved", draw); document.addEventListener("aframed:shop", draw);
 })();

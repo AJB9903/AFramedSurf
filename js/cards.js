@@ -36,12 +36,15 @@
     var on = AF.saved().indexOf(i.id) >= 0;
     return '<button type="button" class="save" data-save="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="Circle for later: ' + esc(i.title) + '">' + AF.ring.replace(' class="ring"', "").replace(' preserveAspectRatio="none"', "") + "<span>" + (on ? "Circled" : "Circle for later") + "</span></button>";
   };
+  /* Sold: no more circling a page nobody can buy. Point them at the request form instead. */
+  AF.similar = function (i) { return "request.html?like=" + encodeURIComponent(i.id); };
+  AF.soldLine = function (i) { return '<p class="gone"><b>Sold · 1 of 1</b> <a href="' + AF.similar(i) + '" aria-label="Missed it? Request something similar to ' + esc(i.title) + '">Missed it? Request similar</a></p>'; };
   AF.card = function (i, style, from) {
     var url = AF.url(i, from), ph = i.status === "placeholder";
     return '<article class="pc ' + (i.type === "diptych" ? "pair " : i.orientation === "landscape" ? "land " : "") + i.status + (i.photos && i.photos.length ? " hung" : "") + '" data-id="' + esc(i.id) + '" style="' + (style || "") + '">' +
-      '<a class="lk" href="' + url + '" aria-label="' + esc(i.title) + (i.status === "sold" ? ", sold" : "") + '"><span class="sh">' + AF.sheet(i) + (AF.saved().indexOf(i.id) >= 0 ? AF.ring : "") + (i.status === "sold" ? '<span class="stamp">Sold</span>' : "") + "</span></a>" +
-      '<div class="tag"><a href="' + url + '">' + esc(i.title) + "</a><b>" + (i.status === "sold" ? "" : AF.money(i.price)) + "</b></div>" +
-      (ph ? '<p class="quick">Drawing holding the spot, not for sale</p>' : "") + AF.saveButton(i) + "</article>";
+      '<a class="lk" href="' + url + '" aria-label="' + esc(i.title) + (i.status === "sold" ? ", sold" : "") + '"><span class="sh">' + AF.sheet(i) + (i.status !== "sold" && AF.saved().indexOf(i.id) >= 0 ? AF.ring : "") + (i.status === "sold" ? '<span class="stamp">Sold</span>' : "") + "</span></a>" +
+      '<div class="tag"><a href="' + url + '">' + esc(i.title) + "</a>" + (i.status === "sold" ? "" : "<b>" + AF.money(i.price) + "</b>") + "</div>" +
+      (ph ? '<p class="quick">Drawing holding the spot, not for sale</p>' : "") + (i.status === "sold" ? AF.soldLine(i) + (from === "saved" ? '<button type="button" class="save" data-save="' + esc(i.id) + '"><span>Remove from Saved</span></button>' : "") : AF.saveButton(i)) + "</article>";
   };
   /* One listener handles every Circle for later button */
   document.addEventListener("click", function (e) {

@@ -10,7 +10,8 @@
       document.querySelectorAll('.pc[data-id="' + id + '"]').forEach(function (c) {
         c.classList.remove("available"); c.classList.add("sold");
         if (!c.querySelector(".stamp")) c.querySelector(".sh").insertAdjacentHTML("beforeend", '<span class="stamp">Sold</span>');
-        c.querySelector(".tag b").textContent = ""; c.querySelector(".lk").setAttribute("aria-label", i.title + ", sold");
+        var b = c.querySelector(".tag b"), s = c.querySelector(".save"), r = c.querySelector(".ring"); if (b) b.remove(); if (r) r.remove();
+        if (s && !c.querySelector(".gone")) s.outerHTML = AF.soldLine(i); c.querySelector(".lk").setAttribute("aria-label", i.title + ", sold");
       });
     });
     if (S.test) document.body.insertAdjacentHTML("beforeend", '<p class="testing">Test mode. No real money moves.</p>');

@@ -2,7 +2,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, ".."), ctx = { window: {} };
 /* Stop if a file the site needs got deleted by accident */
-const gone = ["index.html", "item.html", "data/frames.js", "data/items.js", "data/shop.js", "netlify/lib/window.mjs", "netlify/lib/stripe.mjs", "netlify/functions/shop.mjs", "netlify/functions/buy.mjs", "js/shop.js", "thanks.html", "shipping.html", "js/item-view.js", "js/item.js", "js/zoom.js", "tools/build-pages.js", "images/logo.svg", "images/mark.svg", "images/paper.jpg", "images/wave-wide.webp", "images/wave-tall.webp", "css/base.css", "css/shop.css", "css/item.css", "css/landing.css", "js/cards.js", "js/drawings.js", "js/site.js", "js/flip.js"].filter(f => !fs.existsSync(path.join(root, f)));
+const gone = ["index.html", "item.html", "data/frames.js", "data/items.js", "data/shop.js", "netlify/lib/window.mjs", "netlify/lib/stripe.mjs", "netlify/functions/shop.mjs", "netlify/functions/buy.mjs", "js/shop.js", "thanks.html", "shipping.html", "js/thanks.js", "css/thanks.css", "js/item-view.js", "js/item.js", "js/zoom.js", "tools/build-pages.js", "images/logo.svg", "images/mark.svg", "images/paper.jpg", "images/wave-wide.webp", "images/wave-tall.webp", "css/base.css", "css/shop.css", "css/item.css", "css/landing.css", "js/cards.js", "js/drawings.js", "js/site.js", "js/flip.js"].filter(f => !fs.existsSync(path.join(root, f)));
 if (gone.length) { console.error("STOP: these files are missing. Upload them again:\n  " + gone.join("\n  ")); process.exit(1); }
 for (const f of ["data/frames.js", "data/shop.js", "data/items.js"]) {
   try { vm.runInNewContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f }); }
@@ -22,7 +22,7 @@ for (const p of r.photos) {
 }
 const cfg = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, "js/config.js"), "utf8"), cfg);
 if (!cfg.window.AFRAMED_CONFIG.contactEmail) r.warnings.push("js/config.js: add contactEmail before you take real money.");
-if (!(ctx.window.AFRAMED_SHOP || {}).returns) r.warnings.push("data/shop.js: write your returns policy before you take real money.");
+if (!((ctx.window.AFRAMED_SHOP || {}).returns || []).length) r.warnings.push("data/shop.js: write your returns policy before you take real money.");
 const n = s => (items || []).filter(i => i && i.status === s).length;
 console.log(`${n("available")} available, ${n("sold")} sold, ${n("draft")} draft, ${n("placeholder")} placeholder`);
 r.warnings.forEach(w => console.log("Heads up  " + w));

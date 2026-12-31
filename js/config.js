@@ -8,5 +8,5 @@ window.AFRAMED_CONFIG = {
   forms: "off",
 
   /* Shown on the Shipping and help page and on the forms. Leave "" to hide it. */
-  contactEmail: ""
+  contactEmail: "AframedSurf@gmail.com"
 };
