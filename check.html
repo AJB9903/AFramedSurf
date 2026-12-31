@@ -10,10 +10,22 @@
 <h1>Item checker</h1>
 <p>Open this after changing data/items.js. Fix anything red before you upload.</p>
 <div id="out" role="status">Checking.</div>
+<h2>Checkout</h2>
+<p id="pay" role="status">Open this page on your live site to check Stripe.</p>
 <script src="data/frames.js"></script>
 <script src="data/items.js"></script>
 <script src="tools/rules.js"></script>
 <script>
+if (/^http/.test(location.protocol)) fetch("/api/shop").then(function (r) { return r.json(); }).then(function (j) {
+  var w = j.why || "", p = document.getElementById("pay");
+  p.className = j.on ? "ok" : "bad";
+  p.textContent = j.on ? (j.test ? "On, in test mode. No real money moves." : "On, and taking real money.") :
+    w === "no_key" ? "Off. The site can't see a Stripe key. In Netlify, open Environment variables and check that the name is STRIPE_KEY. Then redeploy." :
+    w === "wrong_key" ? "Off. There is a Stripe value in Netlify, but it isn't a secret or restricted key. It should start with rk_test_, rk_live_, sk_test_ or sk_live_. A pk_ key won't work." :
+    w === "key_rejected" ? "Off. Stripe doesn't recognize the key. Copy it again, or make a new one." :
+    w.indexOf("needs_permission_") === 0 ? "Off. The key works but needs Write on " + w.slice(17).replace("_", " ") + ". Edit the key in Stripe." :
+    "Off. Stripe had a problem (" + w + "). The full reason is in Netlify under Logs, Functions.";
+}).catch(function () { document.getElementById("pay").textContent = "The checkout functions aren't running. Check that the netlify folder was uploaded."; });
 (async function () {
   var items = window.AFRAMED_ITEMS, r = AFRAMED_RULES.check(items, window.AFRAMED_FRAMES), out = document.getElementById("out");
   await Promise.all(r.photos.map(function (p) { return new Promise(function (ok) { var i = new Image(); i.onload = ok; i.onerror = function () { r.errors.push(p.id + ": photo is missing: " + p.src); ok(); }; i.src = p.src; }); }));

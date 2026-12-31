@@ -1,22 +1,34 @@
 /* The single item page */
 body{--c:#e6d6b4;--k:#a3271c}
-.view{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px 64px;align-items:start;max-width:1200px;margin:auto;padding:100px 26px 40px}
-.stage{position:relative;display:grid;gap:16px;justify-items:center;margin:0}
-.big{display:block;position:relative;width:min(100%,calc(78vh*var(--w)));overflow:hidden;cursor:zoom-in}
-.big img,.big svg{display:block;width:100%;height:auto;transition:transform .25s;transform-origin:var(--ox,50%) var(--oy,50%)}
-.big.near{cursor:zoom-out}.big.near .pic>*{transform:scale(2.4)}
-.pic{display:block;overflow:hidden;position:relative}
-.fr{display:block;background:#15181b;padding:4.95%;box-shadow:0 18px 34px #000a,inset 0 0 0 2px #3a3f44}
-.duo{display:flex;gap:3%;overflow:visible}.duo .fr{flex:1}.duo .fr svg{width:200%;max-width:none}.duo .fr+.fr svg{margin-left:-100%}
-.stage .ring{z-index:4}
-.thumbs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.thumbs img{display:block;width:74px;height:92px;object-fit:cover}.thumbs button{opacity:.65}.thumbs button[aria-pressed=true],.thumbs button:hover{opacity:1}
-.about h1{font:400 clamp(32px,4.2vw,52px)/1.02 "Shrikhand",var(--fat);color:var(--k);max-width:none;margin-bottom:12px}
-input[type=hidden]{display:none}.price{font:400 42px/1 var(--mark);color:var(--k);margin:18px 0 12px}
-.ship{font-size:20px;margin:-6px 0 14px}
-.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;font-size:20px;line-height:1.3;margin-bottom:20px}.spec dt{color:#5a4a38}
-.do{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}.do .blob:disabled{color:#fff}
-.why{margin-top:10px;font-size:19px}
-details{margin-top:22px}summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-size:22px;text-decoration:underline wavy 2px;text-underline-offset:6px}
-details h2{font:400 24px/1.1 var(--mark);color:var(--k);margin:16px 0 4px}details li{margin:3px 0 3px 20px;list-style:disc}
-.moves{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}.pin{color:var(--k)}
-@media(max-width:800px){.view{grid-template-columns:minmax(0,1fr);padding:84px 20px 30px}.big{width:min(100%,calc(64vh*var(--w)))}}
+.view{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px 64px;align-items:start;max-width:1200px;margin:auto;padding:100px 26px 30px}
+.stage{display:grid;gap:22px;justify-items:center}
+#shot{display:grid;justify-items:center;width:100%}
+.stage .sh:not(:has(.wall)){filter:drop-shadow(0 8px 8px #0005)}
+.big{display:block;width:min(100%,calc(78vh*var(--w)));cursor:zoom-in}.big img{display:block;width:100%;height:auto}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.thumbs img{display:block;width:62px;height:78px;object-fit:cover}.thumbs button{opacity:.6}.thumbs button[aria-pressed=true],.thumbs button:hover{opacity:1}
+.about h1{font:400 clamp(32px,4.2vw,52px)/1.02 "Shrikhand",var(--fat);color:var(--k);max-width:none;margin-bottom:16px}
+.about>p{max-width:46ch}
+.price{display:flex;align-items:baseline;gap:14px;font:400 40px/1 var(--fat);color:var(--ink)}
+.one{font:400 21px/1 var(--hand);color:var(--k)}
+.ship{font-size:20px;margin:7px 0 16px}
+.do{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.do .blob:disabled{color:#fff}.do .blob{font-size:25px;padding:10px 32px 12px}
+.why{font-size:19px;margin-top:8px}.why:empty{margin:0}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px;font-size:20px;line-height:1.3;margin:22px 0 18px}.spec dt{color:#5a4a38}
+details{margin-top:22px}
+summary{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:4px 20px 6px;background:var(--paper);font-size:20px;cursor:pointer;list-style:none;border-radius:22px 15px 25px 13px/15px 24px 14px 22px;box-shadow:0 3px 8px #0003}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:400 24px/1 var(--fat);color:var(--pen)}details[open] summary::after{content:"−"}summary:hover{background:#fff}
+.more{padding:18px 4px 0;font-size:19px;line-height:1.4}.more h2{font:400 23px/1.1 var(--fat);color:var(--k);margin:0 0 6px}.more ul{margin-bottom:18px}.more li{margin:4px 0 4px 20px;list-style:disc}
+#near{display:flex;justify-content:space-between;gap:20px;max-width:1200px;margin:30px auto 0;padding:0 26px}
+#near a{display:flex;align-items:center;gap:18px;max-width:340px;text-decoration:none;font-size:19px;line-height:1.25}
+#near img{display:block;width:84px;height:auto;flex:none;filter:drop-shadow(1px 2px 1px #0008) drop-shadow(5px 8px 6px #0005);transition:transform .25s}
+#near b{display:block;font:400 23px/1.1 var(--fat);color:var(--k);margin-bottom:3px}
+#near .next{flex-direction:row-reverse;text-align:right;margin-left:auto}
+#near a:hover img{transform:translateX(-6px)}#near .next:hover img{transform:translateX(6px)}
+dialog.zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#1d130ef5;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+dialog.zoom.in{cursor:grab}dialog.zoom.in:active{cursor:grabbing}dialog.zoom::backdrop{background:none}
+.zoom img{position:absolute;left:50%;top:50%;max-width:none;height:auto;transform-origin:center;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+.zoom p{position:absolute;left:0;right:0;bottom:78px;text-align:center;color:#fff;font-size:19px;text-shadow:0 1px 6px #000;pointer-events:none;animation:gone 3s forwards}
+@keyframes gone{70%{opacity:1}100%{opacity:0}}
+.zb{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;cursor:default}
+.zb button{min-width:50px;min-height:48px;padding:4px 18px 6px;background:var(--paper);color:var(--ink);font-size:20px;border-radius:22px 15px 25px 13px/15px 24px 14px 22px}.zb button:not(:last-child){font:400 26px/1 var(--fat)}.zb button:hover{background:#fff}
+@media(max-width:800px){.view{grid-template-columns:minmax(0,1fr);padding:84px 20px 20px}.big{width:min(100%,calc(64vh*var(--w)))}#near{padding:0 20px}#near a{gap:10px;font-size:17px;flex:1 1 0;align-items:flex-start;flex-direction:column}#near .next{flex-direction:column;align-items:flex-end}#near img{width:72px}}

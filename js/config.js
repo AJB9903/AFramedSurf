@@ -7,6 +7,6 @@ window.AFRAMED_CONFIG = {
      After changing this, send yourself a test from both forms before you share the site. */
   forms: "off",
 
-  /* Shown on the forms if a visitor would rather email. Leave "" to hide it. */
+  /* Shown on the Shipping and help page and on the forms. Leave "" to hide it. */
   contactEmail: ""
 };

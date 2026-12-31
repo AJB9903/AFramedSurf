@@ -14,13 +14,15 @@
   AF.inCat = function (c) { return AF.items.filter(function (i) { return i.categories.indexOf(c) >= 0; }).sort(function (a, b) { return RANK[a.status] - RANK[b.status] || (b.categories[0] === c) - (a.categories[0] === c); }); };
   AF.stacks = AF.CATS.filter(function (c) { return AF.inCat(c.id).length; });
   AF.frame = function (i) { return FRAMES[i.frame] || {}; };
+  /* Published, every item has its own ready-made page. Opened from a folder on your computer, item.html stands in. */
+  AF.url = function (i, from) { return /^http/.test(location.protocol) ? i.id + ".html" + (from ? "?from=" + from : "") : "item.html?id=" + i.id + (from ? "&from=" + from : ""); };
   AF.money = function (n) { return "$" + (n % 1 ? n.toFixed(2) : n); };
   AF.wide = function (i) { return i.type === "diptych" || i.orientation === "landscape"; };
   AF.size = function (i) {
     var f = AF.frame(i), s = i.orientation === "landscape" ? f.long + '" x ' + f.short + '"' : f.short + '" x ' + f.long + '"';
     return i.type === "diptych" ? "Two frames, each " + s : s;
   };
-  AF.year = function (i) { return i.year ? String(i.year) : i.yearSource === "estimate" ? "Probably " + i.decade : i.decade; };
+  AF.year = function (i) { return i.year ? String(i.year) : i.decade; };
   AF.ring = '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 3C22 -2 1 20 2 52C3 86 26 99 54 98C86 97 99 76 98 46C97 14 74 -1 40 4C30 6 22 10 16 16"/></svg>';
 
   /* Real photos are shown clean. Only drawings get torn edges, so nobody thinks a real page is ripped. */
@@ -35,11 +37,11 @@
     return '<button type="button" class="save" data-save="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="Circle for later: ' + esc(i.title) + '">' + AF.ring.replace(' class="ring"', "").replace(' preserveAspectRatio="none"', "") + "<span>" + (on ? "Circled" : "Circle for later") + "</span></button>";
   };
   AF.card = function (i, style, from) {
-    var url = "item.html?id=" + encodeURIComponent(i.id) + (from ? "&from=" + from : ""), ph = i.status === "placeholder";
+    var url = AF.url(i, from), ph = i.status === "placeholder";
     return '<article class="pc ' + (i.type === "diptych" ? "pair " : i.orientation === "landscape" ? "land " : "") + i.status + (i.photos && i.photos.length ? " hung" : "") + '" data-id="' + esc(i.id) + '" style="' + (style || "") + '">' +
       '<a class="lk" href="' + url + '" aria-label="' + esc(i.title) + (i.status === "sold" ? ", sold" : "") + '"><span class="sh">' + AF.sheet(i) + (AF.saved().indexOf(i.id) >= 0 ? AF.ring : "") + (i.status === "sold" ? '<span class="stamp">Sold</span>' : "") + "</span></a>" +
       '<div class="tag"><a href="' + url + '">' + esc(i.title) + "</a><b>" + (i.status === "sold" ? "" : AF.money(i.price)) + "</b></div>" +
-      '<p class="quick">' + (ph ? "Drawing holding the spot, not for sale<br>" : esc(AF.year(i)) + "<br>") + esc(AF.size(i)) + "<br>" + esc(AF.frame(i).facingShort) + (ph ? "" : "<br>" + esc(i.condition)) + "</p>" + AF.saveButton(i) + "</article>";
+      (ph ? '<p class="quick">Drawing holding the spot, not for sale</p>' : "") + AF.saveButton(i) + "</article>";
   };
   /* One listener handles every Circle for later button */
   document.addEventListener("click", function (e) {

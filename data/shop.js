@@ -3,5 +3,8 @@
 window.AFRAMED_SHOP = {
   shipping: { single: 7, diptych: 7 },
   countries: ["US"],                      // where you ship, two-letter codes
-  shipsTo: "Ships within the US"
+  shipsTo: "Ships within the US",
+
+  /* Shows on the Shipping and help page once you write it. Leave "" to hide it. */
+  returns: ""
 };

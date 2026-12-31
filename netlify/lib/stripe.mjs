@@ -7,7 +7,16 @@ import "../../data/shop.js";
 const TAG = "aframed";                                   // so other things in the same Stripe account are ignored
 export const items = globalThis.window.AFRAMED_ITEMS;
 export const shop = globalThis.window.AFRAMED_SHOP;
-export const key = () => (process.env.STRIPE_KEY || "").trim();
+/* STRIPE_KEY is the name to use. Other common names work too, and stray quotes or spaces are ignored. */
+const clean = v => (v || "").trim().replace(/^["']|["']$/g, "").trim();
+const secret = v => /^(rk|sk)_(test|live)_/.test(v);
+export const key = () => {
+  const names = ["STRIPE_KEY", "STRIPE_SECRET_KEY", "STRIPE_API_KEY", "STRIPE_RESTRICTED_KEY", ...Object.keys(process.env).filter(n => /stripe/i.test(n)).sort()];
+  return names.map(n => clean(process.env[n])).find(secret) || "";
+};
+/* Why checkout is off, without giving anything away */
+export const whyNoKey = () => Object.keys(process.env).some(n => /stripe/i.test(n) && clean(process.env[n])) ? "wrong_key" : "no_key";
+export const reason = e => e.status === 401 ? "key_rejected" : e.status === 403 ? "needs_permission_" + e.part : "stripe_error_" + (e.part || "network");
 export const isTest = () => /_test_/.test(key());
 export const site = () => (process.env.URL || "").replace(/\/$/, "");
 
@@ -21,7 +30,7 @@ async function stripe(method, path, body) {
   }
   const r = await fetch("https://api.stripe.com/v1/" + path, { method, headers, body: form });
   const j = await r.json();
-  if (!r.ok) throw new Error("Stripe said no to " + path.split("?")[0] + ": " + (j.error ? j.error.message : r.status));
+  if (!r.ok) throw Object.assign(new Error("Stripe said no to " + path.split("?")[0] + ": " + (j.error ? j.error.message : r.status)), { status: r.status, part: path.split(/[?/]/)[0] });
   return j;
 }
 

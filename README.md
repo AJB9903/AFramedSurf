@@ -1,6 +1,6 @@
 # A-Framed
 
-Framed original vintage surf magazine pages, 1970 to 2010. Plain HTML, CSS and JavaScript. Nothing to install and no build step.
+Framed original vintage surf magazine pages, 1970 to 2010. Plain HTML, CSS and JavaScript. Nothing to install. Netlify makes a ready-made page for every item each time it publishes, so you never create those by hand.
 
 **Look at it now:** double-click `index.html`.
 
@@ -38,7 +38,7 @@ Anything in `data/items.js` can be read by a curious visitor, drafts included. D
 ## Turn on buying
 
 1. In Stripe, switch to test mode. Make a **restricted key** called `A-Framed` with **Write** on Products, Prices, Payment Links and Shipping Rates. Leave everything else on None.
-2. In Netlify, open Environment variables and add `STRIPE_KEY` with that key as the value. Mark it as secret. Never put a key in GitHub, a chat or an email.
+2. In Netlify, open Environment variables and add `STRIPE_KEY` with that key as the value. Mark it as secret. Then redeploy, because Netlify only picks up a new key on the next deploy. Open `/check.html` on the live site to see if checkout is on, and if not, why. Never put a key in GitHub, a chat or an email.
 3. Deploy. The site shows a yellow "Test mode" tag. Buy something with Stripe's test card, 4242 4242 4242 4242.
 4. When it works, make the same key in live mode, replace the value in Netlify, and deploy again.
 
@@ -62,7 +62,10 @@ Until then both forms say they aren't connected and can't be sent.
 | Shop front | `journey.html`, `js/journey.js` |
 | Categories | `diptychs.html`, `covers.html`, `shortboards.html`, `longboards.html`, `black-and-white.html`, `articles.html`, `ads.html`. Words and colors are in each file. Cards come from `js/category.js` |
 | All pages | `all.html`, `js/all.js` |
-| One item | `item.html`, `js/item.js`, `css/item.css` |
+| One item | `item.html`, `js/item-view.js`, `js/item.js`, `css/item.css` |
+| Zoom | `js/zoom.js` |
+| Ready-made item pages and sitemap | `tools/build-pages.js` |
+| Shipping and help page | `shipping.html`. Returns are in `data/shop.js`, email is in `js/config.js` |
 | Saved | `saved.html`, `js/saved-page.js` |
 | Philosophy and Drop 01 list | `about.html` |
 | Requests | `request.html` |
